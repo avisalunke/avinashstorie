@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SahityaVedh | Read Web Novels & Stories</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Noto+Sans+Devanagari:wght@300;400;500;600;700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #8b263e;
+            --primary-hover: #6f1d30;
+            --primary-glow: rgba(139, 38, 62, 0.15);
+            --secondary: #1f2421;
+            --bg-light: #fdfbf7;
+            --bg-paper: #f9f5ee;
+            --card-bg: #ffffff;
+            --text-dark: #2b2d42;
+            --text-muted: #6c757d;
+            --border-color: #e0dcd3;
+            --accent-lock: #d90429;
+            --accent-schedule: #f77f00;
+            --accent-free: #2a9d8f;
+            --font-devanagari: 'Noto Sans Devanagari', sans-serif;
+            --font-sans: 'DM Sans', sans-serif;
+            --font-serif: 'Crimson Pro', Georgia, serif;
+            --shadow-sm: 0 2px 6px rgba(0,0,0,0.04);
+            --shadow: 0 4px 16px rgba(0,0,0,0.07);
+            --shadow-lg: 0 8px 32px rgba(0,0,0,0.10);
+            --radius: 10px;
+            --radius-lg: 16px;
+            --transition: all 0.25s ease;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--font-sans); background-color: var(--bg-light); color: var(--text-dark); line-height: 1.65; }
+        h1, h2, h3, h4, .devanagari-text { font-family: var(--font-devanagari); }
+        a { text-decoration: none; color: inherit; }
+        button, input, select { font-family: inherit; border-radius: var(--radius); outline: none; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+        /* ───── BADGES ───── */
+        .badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; font-size: 11px; font-weight: 600; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.03em; }
+        .badge-free { background-color: rgba(42, 157, 143, 0.12); color: var(--accent-free); }
+        .badge-locked { background-color: rgba(217, 4, 41, 0.10); color: var(--accent-lock); }
+        .badge-scheduled { background-color: rgba(247, 127, 0, 0.12); color: var(--accent-schedule); }
+
+        /* ───── BUTTONS ───── */
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 22px; font-weight: 500; font-size: 14px; border: none; cursor: pointer; transition: var(--transition); border-radius: var(--radius); }
+        .btn-primary { background-color: var(--primary); color: white; }
+        .btn-primary:hover { background-color: var(--primary-hover); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(139,38,62,0.3); }
+        .btn-primary:active { transform: translateY(0); }
+        .btn-secondary { background-color: #eef0f4; color: var(--text-dark); }
+        .btn-secondary:hover { background-color: #e0e4ec; }
+        .btn-ghost { background: none; color: var(--text-muted); border: 1px solid var(--border-color); }
+        .btn-ghost:hover { background: var(--bg-paper); color: var(--text-dark); }
+        .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none !important; box-shadow: none !important; }
+        .hidden { display: none !important; }
+
+        /* ───── HEADER / NAV ───── */
+        header {
+            background-color: rgba(253, 251, 247, 0.92);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky; top: 0; z-index: 200;
+            box-shadow: var(--shadow-sm);
+        }
+        .nav-container { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 20px; }
+        .logo { font-family: 'Yatra One', var(--font-devanagari); font-size: 26px; color: var(--primary); letter-spacing: -0.5px; flex-shrink: 0; transition: var(--transition); }
+        .logo:hover { opacity: 0.8; }
+        .nav-right { display: flex; align-items: center; gap: 14px; }
+        .search-bar { position: relative; flex: 0 1 380px; }
+        .search-bar input {
+            width: 100%; padding: 9px 16px 9px 40px;
+            border: 1.5px solid var(--border-color);
+            background-color: var(--bg-paper);
+            font-size: 14px; border-radius: 24px;
+            transition: var(--transition); color: var(--text-dark);
+        }
+        .search-bar input:focus { border-color: var(--primary); background: white; box-shadow: 0 0 0 3px var(--primary-glow); }
+        .search-bar::before { content: '🔍'; position: absolute; left: 13px; top: 50%; transform: translateY(-50%); font-size: 14px; pointer-events: none; }
+        .admin-link-btn { font-size: 13px; white-space: nowrap; }
+
+        /* ───── MAIN ───── */
+        main { padding: 36px 0 60px; min-height: calc(100vh - 68px); }
+
+        /* ───── SECTION TITLES ───── */
+        .section-title {
+            margin-bottom: 22px; font-size: 21px;
+            border-left: 4px solid var(--primary);
+            padding-left: 12px; font-weight: 700;
+            color: var(--secondary); line-height: 1.3;
+        }
+        .section-subtitle { font-size: 14px; color: var(--text-muted); font-family: var(--font-sans); font-weight: 400; margin-left: 8px; }
+
+        /* ───── HERO BANNER ───── */
+        .hero-banner {
+            background: linear-gradient(135deg, #1f2421 0%, #3a1520 60%, #8b263e 100%);
+            border-radius: var(--radius-lg); padding: 40px 44px; margin-bottom: 40px;
+            display: flex; align-items: center; justify-content: space-between; gap: 20px;
+            position: relative; overflow: hidden; color: white;
+        }
+        .hero-banner::before {
+            content: ''; position: absolute; inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .hero-text h1 { font-size: 30px; font-weight: 700; margin-bottom: 10px; line-height: 1.2; }
+        .hero-text p { font-size: 16px; opacity: 0.78; font-family: var(--font-devanagari); max-width: 460px; line-height: 1.6; }
+        .hero-stats { display: flex; gap: 28px; margin-top: 22px; }
+        .hero-stat { text-align: center; }
+        .hero-stat-num { font-size: 24px; font-weight: 700; color: #ffcdd5; }
+        .hero-stat-label { font-size: 11px; opacity: 0.65; text-transform: uppercase; letter-spacing: 0.08em; margin-top: 2px; }
+        .hero-badge { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); padding: 6px 14px; border-radius: 20px; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; margin-top: 18px; }
+
+        /* ───── FILTER BAR ───── */
+        .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 28px; align-items: center; }
+        .filter-btn { padding: 7px 16px; font-size: 13px; font-weight: 500; border: 1.5px solid var(--border-color); background: white; color: var(--text-muted); border-radius: 20px; cursor: pointer; transition: var(--transition); }
+        .filter-btn:hover, .filter-btn.active { border-color: var(--primary); color: var(--primary); background: var(--primary-glow); }
+        .filter-label { font-size: 13px; color: var(--text-muted); font-weight: 500; }
+
+        /* ───── STORY GRID ───── */
+        .story-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; margin-bottom: 44px; }
+        .story-card {
+            background: var(--card-bg); border-radius: var(--radius-lg);
+            overflow: hidden; box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            display: flex; flex-direction: column; cursor: pointer;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .story-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+        .story-cover {
+            height: 190px; background-size: cover; background-position: center;
+            position: relative; background-color: #e8d9c0; flex-shrink: 0;
+        }
+        .story-cover-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.55) 0%, transparent 55%);
+        }
+        .story-cover-meta { position: absolute; bottom: 10px; left: 12px; right: 12px; display: flex; justify-content: space-between; align-items: flex-end; }
+        .story-views-badge { background: rgba(0,0,0,0.65); color: white; padding: 2px 8px; font-size: 11px; border-radius: 12px; backdrop-filter: blur(4px); }
+        .story-chapter-badge { background: rgba(139,38,62,0.85); color: white; padding: 2px 8px; font-size: 11px; border-radius: 12px; }
+        .story-card-body { padding: 16px 18px 18px; display: flex; flex-direction: column; flex-grow: 1; }
+        .story-card-title { font-size: 18px; margin-bottom: 8px; color: var(--text-dark); line-height: 1.3; }
+        .story-card-desc { font-family: var(--font-devanagari); font-size: 13.5px; color: var(--text-muted); margin-bottom: 14px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; flex-grow: 1; line-height: 1.6; }
+        .story-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+        .tag { background-color: var(--bg-paper); color: #5a6478; font-size: 11.5px; padding: 3px 10px; border-radius: 12px; border: 1px solid var(--border-color); }
+
+        /* ───── STORY DETAIL ───── */
+        .story-detail-header {
+            display: grid; grid-template-columns: 200px 1fr; gap: 32px;
+            background: var(--card-bg); padding: 28px; border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color); box-shadow: var(--shadow); margin-bottom: 28px;
+        }
+        .detail-cover {
+            width: 100%; height: 290px; background-size: cover; background-position: center;
+            border-radius: var(--radius); box-shadow: 0 6px 20px rgba(0,0,0,0.14);
+            flex-shrink: 0; background-color: #e8d9c0;
+        }
+        .detail-info h2 { font-size: 30px; margin-bottom: 8px; line-height: 1.2; }
+        .detail-meta { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+        .detail-views { font-size: 13.5px; color: var(--text-muted); }
+        .detail-desc { font-family: var(--font-devanagari); font-size: 16px; margin-bottom: 22px; text-align: justify; line-height: 1.8; color: #3a3d52; }
+        .detail-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+        /* ───── CHAPTER LIST ───── */
+        .chapter-list-container { background: var(--card-bg); padding: 28px; border-radius: var(--radius-lg); border: 1px solid var(--border-color); box-shadow: var(--shadow-sm); }
+        .chapter-list-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+        .chapter-count-pill { background: var(--primary-glow); color: var(--primary); font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 12px; }
+        .chapter-table { width: 100%; border-collapse: collapse; }
+        .chapter-table th, .chapter-table td { padding: 13px 16px; text-align: left; border-bottom: 1px solid var(--border-color); }
+        .chapter-table th { background-color: var(--bg-paper); font-weight: 600; font-size: 13px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+        .chapter-table tbody tr { transition: var(--transition); }
+        .chapter-table tbody tr:hover td { background-color: #faf8f5; }
+        .chapter-table tbody tr:last-child td { border-bottom: none; }
+        .ch-title-cell { font-family: var(--font-devanagari); font-size: 16px; font-weight: 500; }
+        .ch-num { font-size: 12px; color: var(--text-muted); font-family: var(--font-sans); }
+
+        /* ───── READER ───── */
+        .reader-wrapper { max-width: 760px; margin: 0 auto; }
+        .reader-controls { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
+        .font-size-controls { display: flex; align-items: center; gap: 8px; }
+        .font-size-controls button { width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--border-color); background: white; cursor: pointer; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center; transition: var(--transition); }
+        .font-size-controls button:hover { border-color: var(--primary); color: var(--primary); }
+        .font-size-controls span { font-size: 13px; color: var(--text-muted); min-width: 32px; text-align: center; }
+        .theme-toggle { display: flex; gap: 6px; }
+        .theme-btn { width: 30px; height: 30px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; transition: var(--transition); }
+        .theme-btn.active { border-color: var(--primary); transform: scale(1.15); }
+        .reader-container {
+            background: #fffcf5; padding: 48px 52px;
+            border-radius: var(--radius-lg); box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+        .reader-container.theme-dark { background: #1c1917; border-color: #2e2a26; }
+        .reader-container.theme-sepia { background: #f5ead4; border-color: #d9c9a6; }
+        .reader-header { text-align: center; border-bottom: 1px solid var(--border-color); padding-bottom: 24px; margin-bottom: 36px; }
+        .reader-container.theme-dark .reader-header { border-color: #2e2a26; }
+        .reader-container.theme-sepia .reader-header { border-color: #d9c9a6; }
+        .reader-title { font-size: 28px; margin-bottom: 8px; color: var(--primary); }
+        .reader-subtitle { font-size: 15px; color: var(--text-muted); }
+        .reader-body { font-family: var(--font-devanagari); font-size: 20px; line-height: 1.95; color: #1c1e2d; white-space: pre-wrap; text-align: justify; }
+        .reader-container.theme-dark .reader-body { color: #d4cfc8; }
+        .reader-container.theme-dark .reader-title { color: #e87b90; }
+        .reader-container.theme-dark .reader-subtitle { color: #7a7470; }
+        .reader-container.theme-sepia .reader-body { color: #3d2b1f; }
+        .reader-progress { width: 100%; height: 3px; background: var(--border-color); border-radius: 2px; margin: 28px 0 0; }
+        .reader-progress-fill { height: 100%; background: var(--primary); border-radius: 2px; width: 0%; transition: width 0.3s; }
+        .reader-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--border-color); gap: 12px; flex-wrap: wrap; }
+        .reader-container.theme-dark .reader-nav { border-color: #2e2a26; }
+        .reader-container.theme-sepia .reader-nav { border-color: #d9c9a6; }
+
+        /* ───── SEARCH RESULTS ───── */
+        .search-empty { padding: 48px 20px; text-align: center; color: var(--text-muted); }
+        .search-empty .search-icon { font-size: 48px; display: block; margin-bottom: 14px; }
+
+        /* ───── CATEGORY SECTION ───── */
+        .category-section { margin-bottom: 40px; }
+        .category-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+        .category-count { font-size: 13px; color: var(--text-muted); font-family: var(--font-sans); }
+
+        /* ───── TOAST ───── */
+        #toast {
+            position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(80px);
+            background: var(--secondary); color: white; padding: 12px 22px;
+            border-radius: 24px; font-size: 14px; z-index: 9999;
+            box-shadow: var(--shadow-lg); transition: transform 0.3s ease, opacity 0.3s ease;
+            opacity: 0; pointer-events: none; white-space: nowrap;
+        }
+        #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+        /* ───── RESPONSIVE ───── */
+        @media (max-width: 768px) {
+            .nav-container { flex-wrap: wrap; height: auto; padding: 12px 0; gap: 10px; }
+            .nav-right { width: 100%; }
+            .search-bar { flex: 1; }
+            .hero-banner { flex-direction: column; padding: 28px 24px; }
+            .hero-stats { gap: 18px; }
+            .story-detail-header { grid-template-columns: 1fr; }
+            .detail-cover { max-width: 180px; margin: 0 auto; height: 250px; }
+            .reader-container { padding: 24px 20px; }
+            .reader-body { font-size: 18px; }
+            .reader-controls { gap: 8px; }
+        }
+        @media (max-width: 480px) {
+            .story-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
+            .story-cover { height: 150px; }
+        }
+
+        /* ───── ANIMATIONS ───── */
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-in { animation: fadeInUp 0.35s ease forwards; }
+        .story-card { opacity: 0; animation: fadeInUp 0.35s ease forwards; }
+        .story-card:nth-child(1) { animation-delay: 0.04s; }
+        .story-card:nth-child(2) { animation-delay: 0.08s; }
+        .story-card:nth-child(3) { animation-delay: 0.12s; }
+        .story-card:nth-child(4) { animation-delay: 0.16s; }
+        .story-card:nth-child(5) { animation-delay: 0.20s; }
+        .story-card:nth-child(6) { animation-delay: 0.24s; }
+
+        /* ───── FOOTER ───── */
+        footer { background: var(--secondary); color: rgba(255,255,255,0.6); text-align: center; padding: 22px; font-size: 13px; }
+        footer a { color: rgba(255,255,255,0.8); text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-container">
+            <a href="#" onclick="app.navigate('home'); return false;" class="logo">SahityaVedh</a>
+            <div class="nav-right">
+                <div class="search-bar" id="searchBarContainer">
+                    <input type="text" id="globalSearch" placeholder="Search stories, genres, descriptions…" autocomplete="off">
+                <!-- </div>
+                <a href="Admin.html" class="btn btn-ghost admin-link-btn">✍️ Author Studio</a>
+            </div> -->
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- HOME VIEW -->
+        <div id="view-home" class="view">
+            <div class="hero-banner animate-in">
+                <div class="hero-text">
+                    <h1>साहित्यवेध — कथांचे विश्व</h1>
+                    <p>हिंदी, मराठी आणि इतर भाषांतील रोमांचक वेब कथा एकाच ठिकाणी वाचा.</p>
+                    <div class="hero-stats">
+                        <div class="hero-stat">
+                            <div class="hero-stat-num" id="stat-stories">0</div>
+                            <div class="hero-stat-label">Stories</div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="hero-stat-num" id="stat-chapters">0</div>
+                            <div class="hero-stat-label">Chapters</div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="hero-stat-num" id="stat-views">0</div>
+                            <div class="hero-stat-label">Total Views</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="filter-bar" id="filter-bar">
+                <span class="filter-label">Genre:</span>
+                <button class="filter-btn active" data-cat="all" onclick="app.filterByCategory('all', this)">All</button>
+            </div>
+
+            <h2 class="section-title">Trending Stories <span class="section-subtitle">Top by views</span></h2>
+            <div id="trending-grid" class="story-grid"></div>
+
+            <h2 class="section-title">All Stories</h2>
+            <div id="categories-container"></div>
+        </div>
+
+        <!-- STORY DETAIL VIEW -->
+        <div id="view-story-detail" class="view hidden">
+            <button class="btn btn-ghost" onclick="app.navigate('home')" style="margin-bottom: 22px; font-size: 14px;">← Back to Home</button>
+            <div id="story-detail-content"></div>
+            <div class="chapter-list-container">
+                <div class="chapter-list-header">
+                    <h3 style="font-size:18px;">Table of Contents</h3>
+                    <span class="chapter-count-pill" id="chapter-count-pill"></span>
+                </div>
+                <table class="chapter-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Chapter Title</th>
+                            <th>Status</th>
+                            <th>Release Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="chapter-table-rows"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- READING MODE VIEW -->
+        <div id="view-reading-mode" class="view hidden">
+            <div class="reader-wrapper">
+                <div class="reader-controls">
+                    <button class="btn btn-ghost" id="btn-back-to-story" style="font-size:14px;">← Back to Story</button>
+                    <div style="display:flex; align-items:center; gap: 14px; flex-wrap:wrap;">
+                        <div class="font-size-controls">
+                            <button onclick="app.changeFontSize(-1)" title="Decrease font size">A-</button>
+                            <span id="font-size-label">20px</span>
+                            <button onclick="app.changeFontSize(1)" title="Increase font size">A+</button>
+                        </div>
+                        <div class="theme-toggle" title="Reading theme">
+                            <button class="theme-btn active" style="background:#fffcf5; border-color: var(--primary);" onclick="app.setTheme('', this)" title="Light"></button>
+                            <button class="theme-btn" style="background:#f5ead4;" onclick="app.setTheme('theme-sepia', this)" title="Sepia"></button>
+                            <button class="theme-btn" style="background:#1c1917;" onclick="app.setTheme('theme-dark', this)" title="Dark"></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="reader-container" id="readerBox">
+                    <div class="reader-header">
+                        <h1 id="reader-chapter-title" class="reader-title"></h1>
+                        <div id="reader-story-title" class="reader-subtitle"></div>
+                    </div>
+                    <div id="reader-content" class="reader-body"></div>
+                    <div class="reader-progress"><div class="reader-progress-fill" id="readProgress"></div></div>
+                    <div class="reader-nav">
+                        <button id="btn-prev-chapter" class="btn btn-secondary">← Previous</button>
+                        <button id="btn-story-home" class="btn btn-ghost">All Chapters</button>
+                        <button id="btn-next-chapter" class="btn btn-primary">Next →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <div class="container">SahityaVedh © 2025 — कथांचे विश्व | Built with ❤️ for readers</div>
+    </footer>
+
+    <div id="toast"></div>
+
+    <script>
+        const INITIAL_MOCK_DATA = [
+            {
+                id: "story-mock-1",
+                title: "सह्याद्रीचे रहस्य",
+                description: "सह्याद्रीच्या पर्वतरांगांमध्ये लपलेल्या एका प्राचीन किल्ल्याचे गूढ सत्य शोधण्यासाठी निघालेल्या काही ट्रेकर्सची चित्तथरारक कथा. प्रत्येक पाऊल एका नव्या रहस्याकडे घेऊन जाते.",
+                coverUrl: "https://images.unsplash.com/photo-1609137144813-7d68cd15f33e?auto=format&fit=crop&q=80&w=600",
+                categories: ["Suspense", "Horror"],
+                views: 1420,
+                chapters: [
+                    { id: "ch-1", title: "भाग १: गडद पावले", content: "रात्रीचे ठीक १२ वाजले होते. तोरणा किल्ल्याच्या पायथ्याशी असलेल्या जंगलात अचानक शांतता पसरली...\n\nझाडांच्या सळसळीचा आवाज बंद झाला. रात्रीच्या किड्यांचे संगीत थांबले. आणि त्या भयाण शांततेत त्यांना पहिल्यांदा ते पावलांचे आवाज ऐकू आले.", status: "free", releaseDate: "" },
+                    { id: "ch-2", title: "भाग २: जुनी डायरी", content: "भुयाराच्या आत प्रवेश करताच त्यांना एका प्राचीन पाषाणावर एक सुकलेली डायरी सापडली...\n\nडायरीची पाने पिवळी पडलेली होती, पण अक्षरे अजूनही स्पष्ट होती. पहिल्याच पानावर लिहिले होते — 'हे वाचणाऱ्या, परत जा. अजूनही वेळ आहे.'", status: "locked", releaseDate: "" }
+                ]
+            },
+            {
+                id: "story-mock-2",
+                title: "अंधेरी कोठरी का रहस्य",
+                description: "बनारस के एक पुराने मकान के बेसमेंट की कहानी, जिसे पिछले ५० सालों से खोला नहीं गया था। जब राहुल ने वो दरवाजा खोला, तो उसकी जिंदगी हमेशा के लिए बदल गई।",
+                coverUrl: "https://images.unsplash.com/photo-1509248961158-e54f6934749c?auto=format&fit=crop&q=80&w=600",
+                categories: ["Horror", "Mystery"],
+                views: 2890,
+                chapters: [
+                    { id: "ch-3", title: "अध्याय १: बंद दरवाजा", content: "गर्मियों की रात थी। पूरे बनारस में बिजली गुल थी। राहुल हाथ में मोमबत्ती लिए उस सीलन भरे तहखाने की तरफ बढ़ रहा था...\n\nसीढ़ियाँ चरचराती थीं। हवा में नमी और किसी पुरानी चीज की गंध थी — जैसे वक्त खुद वहाँ बंद हो गया हो।", status: "free", releaseDate: "" },
+                    { id: "ch-4", title: "अध्याय २: पुरानी तस्वीर", content: "तहखाने में एक टूटी हुई मेज पर धूल से ढकी एक तस्वीर रखी थी...\n\nराहुल ने उसे उठाया। मोमबत्ती की रोशनी में उसने जो देखा, उसके हाथ काँपने लगे। तस्वीर में वो खुद खड़ा था — लेकिन यह तस्वीर पचास साल पुरानी थी।", status: "scheduled", releaseDate: "2025-08-01" }
+                ]
+            }
+        ];
+
+        class WebNovelReader {
+            constructor() {
+                this.stories = [];
+                this.activeStoryId = null;
+                this.activeChapterId = null;
+                this.currentView = 'home';
+                this.fontSize = 20;
+                this.readerTheme = '';
+                this.activeFilter = 'all';
+            }
+
+            init() {
+                this.loadData();
+                this.runScheduledDateCheck();
+                this.buildFilterBar();
+                this.updateHeroStats();
+                this.navigate('home');
+                document.getElementById('globalSearch').addEventListener('input', (e) => this.handleSearch(e.target.value));
+                document.addEventListener('scroll', () => this.updateReadProgress());
+            }
+
+            loadData() {
+                const stored = localStorage.getItem('saahityavedh_stories');
+                this.stories = stored ? JSON.parse(stored) : INITIAL_MOCK_DATA;
+                if (!stored) localStorage.setItem('saahityavedh_stories', JSON.stringify(this.stories));
+            }
+
+            runScheduledDateCheck() {
+                const today = new Date().toISOString().split('T')[0];
+                let changed = false;
+                this.stories.forEach(s => s.chapters.forEach(c => {
+                    if (c.status === 'scheduled' && c.releaseDate && today >= c.releaseDate) {
+                        c.status = 'free'; changed = true;
+                    }
+                }));
+                if (changed) localStorage.setItem('saahityavedh_stories', JSON.stringify(this.stories));
+            }
+
+            updateHeroStats() {
+                const totalChapters = this.stories.reduce((a, s) => a + s.chapters.length, 0);
+                const totalViews = this.stories.reduce((a, s) => a + (s.views || 0), 0);
+                document.getElementById('stat-stories').textContent = this.stories.length;
+                document.getElementById('stat-chapters').textContent = totalChapters;
+                document.getElementById('stat-views').textContent = totalViews >= 1000 ? (totalViews/1000).toFixed(1)+'k' : totalViews;
+            }
+
+            buildFilterBar() {
+                const bar = document.getElementById('filter-bar');
+                const allCats = [...new Set(this.stories.flatMap(s => s.categories))].sort();
+                allCats.forEach(cat => {
+                    const btn = document.createElement('button');
+                    btn.className = 'filter-btn'; btn.textContent = cat; btn.dataset.cat = cat;
+                    btn.onclick = () => this.filterByCategory(cat, btn);
+                    bar.appendChild(btn);
+                });
+            }
+
+            filterByCategory(cat, btn) {
+                this.activeFilter = cat;
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filtered = cat === 'all' ? null : this.stories.filter(s => s.categories.includes(cat));
+                this.renderHomepage(filtered);
+            }
+
+            navigate(viewName, params = {}) {
+                this.currentView = viewName;
+                document.querySelectorAll('.view').forEach(el => el.classList.add('hidden'));
+                document.getElementById('searchBarContainer').classList.toggle('hidden', viewName !== 'home');
+                document.getElementById('globalSearch').value = '';
+
+                if (viewName === 'home') {
+                    document.getElementById('view-home').classList.remove('hidden');
+                    this.renderHomepage();
+                } else if (viewName === 'story-detail') {
+                    this.activeStoryId = params.storyId;
+                    document.getElementById('view-story-detail').classList.remove('hidden');
+                    this.renderStoryDetail(params.storyId);
+                } else if (viewName === 'reader-mode') {
+                    this.activeStoryId = params.storyId;
+                    this.activeChapterId = params.chapterId;
+                    document.getElementById('view-reading-mode').classList.remove('hidden');
+                    this.renderReadingMode(params.storyId, params.chapterId);
+                }
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            handleSearch(query) {
+                const norm = query.toLowerCase().trim();
+                if (!norm) { this.renderHomepage(); return; }
+                const filtered = this.stories.filter(s =>
+                    s.title.toLowerCase().includes(norm) ||
+                    s.description.toLowerCase().includes(norm) ||
+                    s.categories.some(c => c.toLowerCase().includes(norm))
+                );
+                this.renderHomepage(filtered, norm);
+            }
+
+            renderHomepage(dataset = null, searchQuery = '') {
+                const data = dataset !== null ? dataset : this.stories;
+                const trendingGrid = document.getElementById('trending-grid');
+                const catContainer = document.getElementById('categories-container');
+
+                if (!data.length) {
+                    trendingGrid.innerHTML = `
+                        <div class="search-empty" style="grid-column:1/-1;">
+                            <span class="search-icon">🔍</span>
+                            <strong>No stories found${searchQuery ? ` for "${searchQuery}"` : ''}.</strong>
+                            <p style="margin-top:8px; font-size:14px;">Try a different keyword or genre.</p>
+                        </div>`;
+                    catContainer.innerHTML = '';
+                    return;
+                }
+
+                // Trending (top 4 by views)
+                trendingGrid.innerHTML = '';
+                [...data].sort((a, b) => b.views - a.views).slice(0, 4).forEach(s => trendingGrid.appendChild(this.createCard(s)));
+
+                // By category
+                catContainer.innerHTML = '';
+                const map = {};
+                data.forEach(s => s.categories.forEach(c => { if (!map[c]) map[c] = []; map[c].push(s); }));
+                for (const [cat, list] of Object.entries(map)) {
+                    const sec = document.createElement('div');
+                    sec.className = 'category-section';
+                    sec.innerHTML = `<div class="category-header">
+                        <h3 style="font-size:19px; font-weight:700;">${cat}</h3>
+                        <span class="category-count">${list.length} ${list.length === 1 ? 'story' : 'stories'}</span>
+                    </div>`;
+                    const grid = document.createElement('div'); grid.className = 'story-grid';
+                    list.forEach(s => grid.appendChild(this.createCard(s)));
+                    sec.appendChild(grid);
+                    catContainer.appendChild(sec);
+                }
+            }
+
+            createCard(s) {
+                const card = document.createElement('div');
+                card.className = 'story-card';
+                card.onclick = () => this.navigate('story-detail', { storyId: s.id });
+                const freeCount = s.chapters.filter(c => c.status === 'free').length;
+                card.innerHTML = `
+                    <div class="story-cover" style="background-image: url('${s.coverUrl || ''}')">
+                        <div class="story-cover-overlay"></div>
+                        <div class="story-cover-meta">
+                            <span class="story-views-badge">👁 ${s.views >= 1000 ? (s.views/1000).toFixed(1)+'k' : s.views}</span>
+                            <span class="story-chapter-badge">${s.chapters.length} Ch</span>
+                        </div>
+                    </div>
+                    <div class="story-card-body">
+                        <h3 class="story-card-title">${s.title}</h3>
+                        <p class="story-card-desc">${s.description}</p>
+                        <div class="story-tags">${s.categories.map(c => `<span class="tag">${c}</span>`).join('')}</div>
+                    </div>`;
+                return card;
+            }
+
+            renderStoryDetail(storyId) {
+                const s = this.stories.find(x => x.id === storyId);
+                if (!s) return this.navigate('home');
+                s.views = (s.views || 0) + 1;
+                localStorage.setItem('saahityavedh_stories', JSON.stringify(this.stories));
+
+                const firstFree = s.chapters.find(c => c.status === 'free');
+
+                document.getElementById('story-detail-content').innerHTML = `
+                    <div class="story-detail-header">
+                        <div class="detail-cover" style="background-image: url('${s.coverUrl || ''}')"></div>
+                        <div class="detail-info">
+                            <h2>${s.title}</h2>
+                            <div class="detail-meta">
+                                <span class="detail-views">👁 ${s.views} Views</span>
+                                <span class="detail-views">📖 ${s.chapters.length} Chapters</span>
+                                ${s.chapters.filter(c=>c.status==='free').length > 0 ? `<span class="badge badge-free">✓ Free chapters available</span>` : ''}
+                            </div>
+                            <div class="story-tags" style="margin-bottom:16px;">${s.categories.map(c => `<span class="tag">${c}</span>`).join('')}</div>
+                            <p class="detail-desc">${s.description}</p>
+                            <div class="detail-actions">
+                                ${firstFree ? `<button class="btn btn-primary" onclick="app.navigate('reader-mode', {storyId:'${s.id}', chapterId:'${firstFree.id}'})">▶ Start Reading</button>` : ''}
+                                <button class="btn btn-secondary" onclick="app.navigate('home')">← Browse More</button>
+                            </div>
+                        </div>
+                    </div>`;
+
+                const rows = document.getElementById('chapter-table-rows');
+                document.getElementById('chapter-count-pill').textContent = `${s.chapters.length} chapters`;
+                rows.innerHTML = s.chapters.length ? '' : `<tr><td colspan="5" style="text-align:center; padding:24px; color:var(--text-muted);">No chapters available yet.</td></tr>`;
+
+                s.chapters.forEach((ch, idx) => {
+                    let badge = '', btn = '';
+                    if (ch.status === 'free') {
+                        badge = `<span class="badge badge-free">✓ Free</span>`;
+                        btn = `<button class="btn btn-primary" style="padding:7px 16px; font-size:13px;" onclick="app.navigate('reader-mode', {storyId:'${s.id}', chapterId:'${ch.id}'})">Read</button>`;
+                    } else if (ch.status === 'locked') {
+                        badge = `<span class="badge badge-locked">🔒 Locked</span>`;
+                        btn = `<button class="btn btn-secondary" style="padding:7px 16px; font-size:13px;" onclick="app.showToast('This chapter is locked by the author.')">🔒 Locked</button>`;
+                    } else {
+                        badge = `<span class="badge badge-scheduled">📅 Scheduled</span>`;
+                        btn = `<button class="btn btn-secondary" style="padding:7px 16px; font-size:13px;" disabled>Upcoming</button>`;
+                    }
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td class="ch-num">${String(idx + 1).padStart(2, '0')}</td>
+                        <td class="ch-title-cell">${ch.title}</td>
+                        <td>${badge}</td>
+                        <td style="font-size:13px; color:var(--text-muted);">${ch.releaseDate || '—'}</td>
+                        <td>${btn}</td>`;
+                    rows.appendChild(tr);
+                });
+            }
+
+            renderReadingMode(storyId, chapterId) {
+                const s = this.stories.find(x => x.id === storyId);
+                const idx = s ? s.chapters.findIndex(c => c.id === chapterId) : -1;
+                if (idx === -1) return this.navigate('home');
+                const ch = s.chapters[idx];
+
+                document.getElementById('reader-chapter-title').textContent = ch.title;
+                document.getElementById('reader-story-title').textContent = s.title;
+                document.getElementById('reader-content').textContent = ch.content;
+                this.applyFontSize();
+
+                document.getElementById('btn-back-to-story').onclick = () => this.navigate('story-detail', { storyId });
+                document.getElementById('btn-story-home').onclick = () => this.navigate('story-detail', { storyId });
+
+                const prev = document.getElementById('btn-prev-chapter');
+                const next = document.getElementById('btn-next-chapter');
+
+                if (idx > 0 && s.chapters[idx - 1].status === 'free') {
+                    prev.disabled = false;
+                    prev.onclick = () => this.navigate('reader-mode', { storyId, chapterId: s.chapters[idx - 1].id });
+                } else { prev.disabled = true; }
+
+                if (idx < s.chapters.length - 1) {
+                    const nextCh = s.chapters[idx + 1];
+                    if (nextCh.status === 'free') {
+                        next.textContent = 'Next Chapter →';
+                        next.disabled = false;
+                        next.onclick = () => this.navigate('reader-mode', { storyId, chapterId: nextCh.id });
+                    } else {
+                        next.textContent = nextCh.status === 'locked' ? '🔒 Locked' : '📅 Upcoming';
+                        next.disabled = true;
+                    }
+                } else {
+                    next.textContent = '✓ Finish Reading';
+                    next.disabled = false;
+                    next.onclick = () => this.navigate('story-detail', { storyId });
+                }
+
+                document.getElementById('readProgress').style.width = '0%';
+            }
+
+            changeFontSize(delta) {
+                this.fontSize = Math.min(28, Math.max(14, this.fontSize + delta));
+                document.getElementById('font-size-label').textContent = this.fontSize + 'px';
+                this.applyFontSize();
+            }
+
+            applyFontSize() {
+                document.getElementById('reader-content').style.fontSize = this.fontSize + 'px';
+            }
+
+            setTheme(theme, btn) {
+                const box = document.getElementById('readerBox');
+                box.className = 'reader-container' + (theme ? ' ' + theme : '');
+                document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                this.readerTheme = theme;
+            }
+
+            updateReadProgress() {
+                if (this.currentView !== 'reader-mode') return;
+                const el = document.getElementById('view-reading-mode');
+                const rect = el.getBoundingClientRect();
+                const total = el.offsetHeight - window.innerHeight;
+                const scrolled = Math.max(0, -rect.top);
+                const pct = total > 0 ? Math.min(100, (scrolled / total) * 100) : 0;
+                const bar = document.getElementById('readProgress');
+                if (bar) bar.style.width = pct + '%';
+            }
+
+            showToast(msg) {
+                const t = document.getElementById('toast');
+                t.textContent = msg; t.classList.add('show');
+                setTimeout(() => t.classList.remove('show'), 2800);
+            }
+        }
+
+        const app = new WebNovelReader();
+        window.addEventListener('DOMContentLoaded', () => app.init());
+    </script>
+</body>
+</html>

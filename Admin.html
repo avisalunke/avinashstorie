@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SahityaVedh | Author Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #8b263e;
+            --primary-hover: #6f1d30;
+            --primary-glow: rgba(139,38,62,0.12);
+            --secondary: #1f2421;
+            --bg-light: #faf8f4;
+            --bg-paper: #f4f1eb;
+            --card-bg: #ffffff;
+            --text-dark: #2b2d42;
+            --text-muted: #6c757d;
+            --border-color: #e2ddd5;
+            --accent-lock: #d90429;
+            --accent-schedule: #f77f00;
+            --accent-free: #2a9d8f;
+            --font-devanagari: 'Noto Sans Devanagari', sans-serif;
+            --font-sans: 'DM Sans', sans-serif;
+            --shadow-sm: 0 2px 6px rgba(0,0,0,0.04);
+            --shadow: 0 4px 16px rgba(0,0,0,0.07);
+            --radius: 10px;
+            --radius-lg: 14px;
+            --transition: all 0.22s ease;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: var(--font-sans); background-color: var(--bg-light); color: var(--text-dark); padding-bottom: 60px; }
+        h1, h2, h3, h4, .devanagari-text { font-family: var(--font-devanagari); }
+        button, input, textarea, select { font-family: inherit; border-radius: var(--radius); outline: none; }
+        .container { max-width: 1220px; margin: 0 auto; padding: 0 24px; }
+
+        /* ───── HEADER ───── */
+        header {
+            background: linear-gradient(135deg, #1f2421 0%, #3a1520 60%, #8b263e 100%);
+            padding: 0; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 16px rgba(0,0,0,0.18);
+        }
+        .header-inner { display: flex; align-items: center; justify-content: space-between; height: 62px; }
+        .logo-area { display: flex; align-items: center; gap: 12px; }
+        .logo-mark { font-family: 'Yatra One', var(--font-devanagari); font-size: 22px; color: white; }
+        .logo-divider { width: 1px; height: 22px; background: rgba(255,255,255,0.25); }
+        .logo-sub { font-size: 13px; color: rgba(255,255,255,0.65); font-weight: 500; letter-spacing: 0.02em; }
+        .header-actions { display: flex; align-items: center; gap: 10px; }
+        .header-btn { padding: 7px 16px; font-size: 13px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.1); color: white; cursor: pointer; transition: var(--transition); }
+        .header-btn:hover { background: rgba(255,255,255,0.2); }
+
+        /* ───── STAT PILLS ───── */
+        .stats-row { display: flex; gap: 14px; padding: 20px 0 0; flex-wrap: wrap; }
+        .stat-pill {
+            background: var(--card-bg); border: 1px solid var(--border-color);
+            border-radius: var(--radius); padding: 14px 22px;
+            display: flex; align-items: center; gap: 14px;
+            box-shadow: var(--shadow-sm); min-width: 150px;
+        }
+        .stat-icon { font-size: 26px; }
+        .stat-num { font-size: 22px; font-weight: 700; color: var(--primary); line-height: 1; }
+        .stat-label { font-size: 11.5px; color: var(--text-muted); margin-top: 3px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+        /* ───── LAYOUT ───── */
+        .admin-layout { display: grid; grid-template-columns: 240px 1fr; gap: 28px; margin-top: 28px; }
+
+        /* ───── SIDEBAR ───── */
+        .admin-sidebar { background: var(--card-bg); border-radius: var(--radius-lg); border: 1px solid var(--border-color); height: fit-content; overflow: hidden; box-shadow: var(--shadow-sm); }
+        .sidebar-section { padding: 18px; border-bottom: 1px solid var(--border-color); }
+        .sidebar-section:last-child { border-bottom: none; }
+        .sidebar-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 10px; }
+        .menu-list { list-style: none; display: flex; flex-direction: column; gap: 3px; }
+        .menu-item {
+            padding: 10px 14px; cursor: pointer; border-radius: 8px;
+            font-size: 14px; font-weight: 500; color: var(--text-muted);
+            transition: var(--transition); display: flex; align-items: center; gap: 9px;
+        }
+        .menu-item:hover { background: var(--bg-paper); color: var(--text-dark); }
+        .menu-item.active { background: var(--primary-glow); color: var(--primary); font-weight: 600; }
+        .menu-item .menu-icon { font-size: 16px; width: 20px; text-align: center; }
+
+        /* ───── MAIN CONTENT ───── */
+        .main-content { background: var(--card-bg); border-radius: var(--radius-lg); border: 1px solid var(--border-color); box-shadow: var(--shadow-sm); min-height: 500px; }
+        .content-header { padding: 22px 28px 0; border-bottom: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; padding-bottom: 18px; }
+        .section-title { font-size: 19px; font-weight: 700; color: var(--secondary); font-family: var(--font-sans); }
+        .content-body { padding: 26px 28px; }
+
+        /* ───── TABLES ───── */
+        .story-table { width: 100%; border-collapse: collapse; }
+        .story-table th, .story-table td { padding: 13px 14px; text-align: left; border-bottom: 1px solid var(--border-color); }
+        .story-table th { background: var(--bg-paper); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
+        .story-table tbody tr { transition: var(--transition); }
+        .story-table tbody tr:hover td { background: #fdfaf7; }
+        .story-table tbody tr:last-child td { border-bottom: none; }
+        .story-title-cell { font-family: var(--font-devanagari); font-size: 16px; font-weight: 600; color: var(--text-dark); }
+        .story-desc-preview { font-size: 12.5px; color: var(--text-muted); margin-top: 3px; max-width: 280px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-devanagari); }
+
+        .chapter-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+        .chapter-table th, .chapter-table td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--border-color); }
+        .chapter-table th { background: var(--bg-paper); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
+        .chapter-table tbody tr:last-child td { border-bottom: none; }
+        .chapter-table tbody tr:hover td { background: #fdfaf7; }
+
+        /* ───── FORMS ───── */
+        .form-group { margin-bottom: 18px; }
+        .form-group label { display: block; margin-bottom: 6px; font-weight: 500; font-size: 13.5px; color: var(--text-dark); }
+        .form-group label .required { color: var(--primary); margin-left: 2px; }
+        .form-control {
+            width: 100%; padding: 10px 13px; border: 1.5px solid var(--border-color);
+            font-size: 15px; border-radius: var(--radius); background: white;
+            transition: var(--transition); color: var(--text-dark);
+        }
+        .form-control:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-glow); }
+        .form-control::placeholder { color: #bbb; }
+        textarea.form-control { resize: vertical; line-height: 1.7; font-family: var(--font-devanagari); }
+        select.form-control { cursor: pointer; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .form-hint { font-size: 12px; color: var(--text-muted); margin-top: 5px; }
+
+        /* Cover preview */
+        .cover-preview-wrap { margin-top: 10px; }
+        .cover-preview-img { width: 70px; height: 90px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border-color); display: none; }
+
+        /* Char counter */
+        .field-footer { display: flex; justify-content: flex-end; margin-top: 4px; }
+        .char-count { font-size: 11.5px; color: var(--text-muted); }
+        .char-count.warn { color: var(--accent-schedule); }
+        .char-count.over { color: var(--accent-lock); }
+
+        /* ───── BUTTONS ───── */
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 20px; font-weight: 500; font-size: 14px; border: none; cursor: pointer; transition: var(--transition); border-radius: var(--radius); }
+        .btn-primary { background-color: var(--primary); color: white; }
+        .btn-primary:hover { background-color: var(--primary-hover); box-shadow: 0 3px 10px rgba(139,38,62,0.3); }
+        .btn-secondary { background-color: #eef0f4; color: var(--text-dark); }
+        .btn-secondary:hover { background-color: #e0e4ec; }
+        .btn-danger { background-color: rgba(217,4,41,0.1); color: var(--accent-lock); }
+        .btn-danger:hover { background-color: rgba(217,4,41,0.18); }
+        .btn-sm { padding: 6px 14px; font-size: 13px; }
+        .btn-icon { background: none; border: none; cursor: pointer; padding: 5px 8px; border-radius: 6px; transition: var(--transition); font-size: 15px; }
+        .btn-icon-edit { color: var(--accent-schedule); }
+        .btn-icon-edit:hover { background: rgba(247,127,0,0.12); }
+        .btn-icon-delete { color: var(--accent-lock); }
+        .btn-icon-delete:hover { background: rgba(217,4,41,0.1); }
+        .action-group { display: flex; gap: 4px; align-items: center; }
+
+        /* ───── BADGES ───── */
+        .badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; font-size: 11px; font-weight: 600; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.03em; }
+        .badge-free { background-color: rgba(42,157,143,0.12); color: var(--accent-free); }
+        .badge-locked { background-color: rgba(217,4,41,0.10); color: var(--accent-lock); }
+        .badge-scheduled { background-color: rgba(247,127,0,0.12); color: var(--accent-schedule); }
+        .tag { background: var(--bg-paper); color: #5a6478; font-size: 11.5px; padding: 2px 9px; border-radius: 12px; border: 1px solid var(--border-color); }
+
+        /* ───── CHAPTER WORKSPACE ───── */
+        .chapter-workspace { display: grid; grid-template-columns: 1fr 1.1fr; gap: 26px; }
+        .chapter-form-panel { position: sticky; top: 82px; height: fit-content; }
+        .panel-title { font-size: 15px; font-weight: 600; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--border-color); display: flex; align-items: center; gap: 8px; color: var(--secondary); }
+        .panel-title .panel-icon { font-size: 18px; }
+
+        /* ───── EMPTY STATES ───── */
+        .empty-state { padding: 48px 20px; text-align: center; color: var(--text-muted); }
+        .empty-state .empty-icon { font-size: 44px; display: block; margin-bottom: 14px; }
+        .empty-state h4 { font-size: 17px; margin-bottom: 8px; color: var(--text-dark); font-family: var(--font-sans); }
+        .empty-state p { font-size: 14px; max-width: 320px; margin: 0 auto 20px; }
+
+        /* ───── MODAL CONFIRM ───── */
+        .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 500; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(3px); }
+        .modal-box { background: white; border-radius: var(--radius-lg); padding: 30px 32px; max-width: 420px; width: 90%; box-shadow: 0 20px 60px rgba(0,0,0,0.2); }
+        .modal-box h4 { font-size: 18px; margin-bottom: 10px; font-family: var(--font-sans); }
+        .modal-box p { font-size: 14px; color: var(--text-muted); margin-bottom: 22px; }
+        .modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
+
+        /* ───── TOAST ───── */
+        #toast {
+            position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(80px);
+            background: var(--secondary); color: white; padding: 12px 22px;
+            border-radius: 24px; font-size: 14px; z-index: 9999;
+            box-shadow: var(--shadow); transition: transform 0.3s ease, opacity 0.3s ease;
+            opacity: 0; pointer-events: none; white-space: nowrap; display: flex; align-items: center; gap: 8px;
+        }
+        #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+        #toast.toast-success { background: #1a6b5e; }
+        #toast.toast-error { background: #8b1e2e; }
+
+        /* ───── HIDDEN ───── */
+        .hidden { display: none !important; }
+
+        /* ───── RESPONSIVE ───── */
+        @media (max-width: 900px) {
+            .admin-layout { grid-template-columns: 1fr; }
+            .chapter-workspace { grid-template-columns: 1fr; }
+            .chapter-form-panel { position: static; }
+        }
+        @media (max-width: 600px) {
+            .form-row { grid-template-columns: 1fr; }
+            .stats-row { gap: 10px; }
+            .stat-pill { min-width: 120px; }
+            .content-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+        }
+
+        /* ───── ANIMATIONS ───── */
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-in { animation: fadeInUp 0.3s ease forwards; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-inner">
+            <div class="logo-area">
+                <span class="logo-mark">SahityaVedh</span>
+                <div class="logo-divider"></div>
+                <span class="logo-sub">Author Studio</span>
+            </div>
+            <div class="header-actions">
+                <a href="Index.html" class="header-btn">👁 View Site</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- STATS -->
+        <div class="stats-row" id="stats-row">
+            <div class="stat-pill">
+                <span class="stat-icon">📚</span>
+                <div><div class="stat-num" id="stat-stories">0</div><div class="stat-label">Stories</div></div>
+            </div>
+            <div class="stat-pill">
+                <span class="stat-icon">📖</span>
+                <div><div class="stat-num" id="stat-chapters">0</div><div class="stat-label">Chapters</div></div>
+            </div>
+            <div class="stat-pill">
+                <span class="stat-icon">👁</span>
+                <div><div class="stat-num" id="stat-views">0</div><div class="stat-label">Total Views</div></div>
+            </div>
+            <div class="stat-pill">
+                <span class="stat-icon">🆓</span>
+                <div><div class="stat-num" id="stat-free">0</div><div class="stat-label">Free Chapters</div></div>
+            </div>
+        </div>
+
+        <div class="admin-layout">
+            <!-- SIDEBAR -->
+            <aside class="admin-sidebar">
+                <div class="sidebar-section">
+                    <div class="sidebar-label">Workspace</div>
+                    <ul class="menu-list">
+                        <li class="menu-item active" id="tab-manage" onclick="app.switchView('manage-stories')">
+                            <span class="menu-icon">📚</span> My Stories
+                        </li>
+                        <li class="menu-item" id="tab-add" onclick="app.switchView('add-story')">
+                            <span class="menu-icon">✍️</span> Create New Story
+                        </li>
+                    </ul>
+                </div>
+                <div class="sidebar-section" id="sidebar-chapter-nav" style="display:none;">
+                    <div class="sidebar-label">Current Story</div>
+                    <ul class="menu-list">
+                        <li class="menu-item" id="tab-chapters" onclick="app.switchView('manage-chapters')">
+                            <span class="menu-icon">📑</span> Chapters
+                        </li>
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- MAIN CONTENT -->
+            <section class="main-content">
+
+                <!-- MANAGE STORIES -->
+                <div id="sub-manage-stories">
+                    <div class="content-header">
+                        <div class="section-title">My Stories</div>
+                        <button class="btn btn-primary btn-sm" onclick="app.switchView('add-story')">+ New Story</button>
+                    </div>
+                    <div class="content-body">
+                        <table class="story-table">
+                            <thead>
+                                <tr>
+                                    <th style="width:54px;">Cover</th>
+                                    <th>Title & Description</th>
+                                    <th>Genres</th>
+                                    <th>Chapters</th>
+                                    <th>Views</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-stories-list"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- ADD / EDIT STORY -->
+                <div id="sub-add-story" class="hidden">
+                    <div class="content-header">
+                        <div class="section-title" id="story-form-title">Create New Story</div>
+                        <button class="btn btn-secondary btn-sm" onclick="app.switchView('manage-stories')">← Cancel</button>
+                    </div>
+                    <div class="content-body">
+                        <form id="story-mutation-form" onsubmit="app.saveStory(event)" novalidate>
+                            <input type="hidden" id="edit-story-id" value="">
+                            <div class="form-group">
+                                <label>Story Title <span class="required">*</span></label>
+                                <input type="text" id="story-title" class="form-control" required placeholder="e.g. सह्याद्रीचे रहस्य" maxlength="120">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Cover Image URL</label>
+                                    <input type="url" id="story-cover" class="form-control" placeholder="https://…" oninput="app.previewCover(this.value)">
+                                    <div class="cover-preview-wrap"><img id="cover-preview" class="cover-preview-img" alt="Cover preview"></div>
+                                    <div class="form-hint">Paste an image URL to see a preview.</div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Genres / Categories <span class="required">*</span></label>
+                                    <input type="text" id="story-categories" class="form-control" required placeholder="Horror, Suspense, Mystery">
+                                    <div class="form-hint">Comma-separated values.</div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Synopsis / Description <span class="required">*</span></label>
+                                <textarea id="story-desc" class="form-control" rows="5" required placeholder="Write a compelling description…" maxlength="600" oninput="app.updateCharCount('story-desc', 'story-desc-count', 600)"></textarea>
+                                <div class="field-footer"><span class="char-count" id="story-desc-count">0 / 600</span></div>
+                            </div>
+                            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                                <button type="submit" class="btn btn-primary" id="btn-story-submit">💾 Save Story</button>
+                                <button type="button" class="btn btn-secondary" onclick="app.switchView('manage-stories')">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- MANAGE CHAPTERS -->
+                <div id="sub-manage-chapters" class="hidden">
+                    <div class="content-header">
+                        <div>
+                            <div class="section-title" id="chapter-mgmt-title">Chapters</div>
+                            <div style="font-size:13px; color:var(--text-muted); margin-top:4px;" id="chapter-mgmt-subtitle"></div>
+                        </div>
+                        <button class="btn btn-secondary btn-sm" onclick="app.switchView('manage-stories')">← All Stories</button>
+                    </div>
+                    <div class="content-body">
+                        <div class="chapter-workspace">
+                            <!-- FORM PANEL -->
+                            <div class="chapter-form-panel">
+                                <div class="panel-title"><span class="panel-icon">✍️</span> <span id="chapter-form-title">Add New Chapter</span></div>
+                                <form id="chapter-mutation-form" onsubmit="app.saveChapter(event)" novalidate>
+                                    <input type="hidden" id="edit-chapter-id" value="">
+                                    <div class="form-group">
+                                        <label>Chapter Title <span class="required">*</span></label>
+                                        <input type="text" id="chapter-title" class="form-control" required placeholder="e.g. अध्याय १: रहस्य की शुरुआत" maxlength="150">
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label>Access Status</label>
+                                            <select id="chapter-status" class="form-control" onchange="app.toggleDateField(this.value)">
+                                                <option value="free">🆓 Free</option>
+                                                <option value="locked">🔒 Locked</option>
+                                                <option value="scheduled">📅 Scheduled</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Release Date</label>
+                                            <input type="date" id="chapter-release-date" class="form-control" disabled>
+                                            <div class="form-hint" id="date-hint" style="display:none;">Auto-unlocks on this date.</div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Content <span class="required">*</span></label>
+                                        <textarea id="chapter-content" class="form-control" rows="12" required placeholder="Paste or write chapter content here…" oninput="app.updateCharCount('chapter-content', 'ch-content-count', 99999)"></textarea>
+                                        <div class="field-footer"><span class="char-count" id="ch-content-count">0 chars</span></div>
+                                    </div>
+                                    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                                        <button type="submit" class="btn btn-primary btn-sm" id="btn-chapter-submit">💾 Save Chapter</button>
+                                        <button type="button" class="btn btn-secondary btn-sm" onclick="app.clearChapterForm()">✕ Clear</button>
+                                    </div>
+                                </form>
+                            </div>
+
+                            <!-- CHAPTER LIST PANEL -->
+                            <div>
+                                <div class="panel-title"><span class="panel-icon">📑</span> Existing Chapters <span style="font-size:13px; color:var(--text-muted); font-weight:400;" id="ch-list-count"></span></div>
+                                <table class="chapter-table">
+                                    <thead>
+                                        <tr>
+                                            <th>#</th>
+                                            <th>Title</th>
+                                            <th>Status</th>
+                                            <th>Release</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="admin-chapters-list"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+        </div>
+    </main>
+
+    <!-- CONFIRM MODAL -->
+    <div class="modal-overlay hidden" id="confirm-modal">
+        <div class="modal-box animate-in">
+            <h4 id="modal-title">Confirm Action</h4>
+            <p id="modal-body">Are you sure?</p>
+            <div class="modal-actions">
+                <button class="btn btn-secondary btn-sm" onclick="app.closeModal()">Cancel</button>
+                <button class="btn btn-danger btn-sm" id="modal-confirm-btn">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast"></div>
+
+    <script>
+        class AuthorAdminApp {
+            constructor() {
+                this.stories = [];
+                this.activeStoryId = null;
+                this._pendingDelete = null;
+            }
+
+            /* ─── INIT ─── */
+            init() {
+                this.loadData();
+                this.updateStats();
+                this.renderStories();
+            }
+
+            loadData() {
+                this.stories = JSON.parse(localStorage.getItem('saahityavedh_stories') || '[]');
+            }
+
+            save() {
+                localStorage.setItem('saahityavedh_stories', JSON.stringify(this.stories));
+                this.updateStats();
+            }
+
+            updateStats() {
+                const totalCh = this.stories.reduce((a, s) => a + s.chapters.length, 0);
+                const totalViews = this.stories.reduce((a, s) => a + (s.views || 0), 0);
+                const freeCh = this.stories.reduce((a, s) => a + s.chapters.filter(c => c.status === 'free').length, 0);
+                document.getElementById('stat-stories').textContent = this.stories.length;
+                document.getElementById('stat-chapters').textContent = totalCh;
+                document.getElementById('stat-views').textContent = totalViews >= 1000 ? (totalViews/1000).toFixed(1)+'k' : totalViews;
+                document.getElementById('stat-free').textContent = freeCh;
+            }
+
+            /* ─── NAVIGATION ─── */
+            switchView(viewId) {
+                ['manage-stories', 'add-story', 'manage-chapters'].forEach(id =>
+                    document.getElementById(`sub-${id}`).classList.add('hidden')
+                );
+                document.getElementById(`sub-${viewId}`).classList.remove('hidden');
+
+                document.getElementById('tab-manage').classList.toggle('active', viewId === 'manage-stories');
+                document.getElementById('tab-add').classList.toggle('active', viewId === 'add-story');
+                const tabCh = document.getElementById('tab-chapters');
+                if (tabCh) tabCh.classList.toggle('active', viewId === 'manage-chapters');
+
+                document.getElementById('sidebar-chapter-nav').style.display = this.activeStoryId ? '' : 'none';
+
+                if (viewId === 'manage-stories') { this.clearStoryForm(); this.renderStories(); }
+                if (viewId === 'add-story') {
+                    document.getElementById('story-desc').dispatchEvent(new Event('input'));
+                }
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            /* ─── STORY CRUD ─── */
+            renderStories() {
+                const tbody = document.getElementById('admin-stories-list');
+                if (!this.stories.length) {
+                    tbody.innerHTML = `<tr><td colspan="6">
+                        <div class="empty-state">
+                            <span class="empty-icon">📚</span>
+                            <h4>No stories yet</h4>
+                            <p>Start your writing journey by creating your first story.</p>
+                            <button class="btn btn-primary" onclick="app.switchView('add-story')">+ Create New Story</button>
+                        </div>
+                    </td></tr>`;
+                    return;
+                }
+                tbody.innerHTML = '';
+                this.stories.forEach(s => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td><img src="${s.coverUrl || ''}" style="width:42px; height:56px; object-fit:cover; border-radius:6px; background:var(--bg-paper); border:1px solid var(--border-color);" onerror="this.src=''" alt="cover"></td>
+                        <td>
+                            <div class="story-title-cell devanagari-text">${s.title}</div>
+                            <div class="story-desc-preview">${s.description || ''}</div>
+                        </td>
+                        <td>${s.categories.map(c => `<span class="tag">${c}</span>`).join(' ')}</td>
+                        <td><strong>${s.chapters.length}</strong></td>
+                        <td><span style="font-size:14px;">👁 ${s.views || 0}</span></td>
+                        <td>
+                            <div class="action-group">
+                                <button class="btn btn-sm btn-secondary" onclick="app.openChapters('${s.id}')">📑 Chapters</button>
+                                <button class="btn-icon btn-icon-edit" onclick="app.editStory('${s.id}')" title="Edit">✏️</button>
+                                <button class="btn-icon btn-icon-delete" onclick="app.confirmDeleteStory('${s.id}')" title="Delete">🗑️</button>
+                            </div>
+                        </td>`;
+                    tbody.appendChild(tr);
+                });
+            }
+
+            saveStory(e) {
+                e.preventDefault();
+                const id = document.getElementById('edit-story-id').value.trim();
+                const title = document.getElementById('story-title').value.trim();
+                const coverUrl = document.getElementById('story-cover').value.trim();
+                const categories = document.getElementById('story-categories').value.split(',').map(c => c.trim()).filter(Boolean);
+                const description = document.getElementById('story-desc').value.trim();
+
+                if (!title || !categories.length || !description) {
+                    this.toast('Please fill all required fields.', 'error'); return;
+                }
+
+                if (!id) {
+                    this.stories.push({ id: 'story-' + Date.now(), title, coverUrl, categories, description, views: 0, chapters: [] });
+                    this.toast('Story created successfully! ✓', 'success');
+                } else {
+                    const s = this.stories.find(x => x.id === id);
+                    if (s) Object.assign(s, { title, coverUrl, categories, description });
+                    this.toast('Story updated successfully! ✓', 'success');
+                }
+                this.save();
+                this.switchView('manage-stories');
+            }
+
+            editStory(id) {
+                const s = this.stories.find(x => x.id === id);
+                if (!s) return;
+                document.getElementById('edit-story-id').value = s.id;
+                document.getElementById('story-title').value = s.title;
+                document.getElementById('story-cover').value = s.coverUrl || '';
+                document.getElementById('story-categories').value = s.categories.join(', ');
+                document.getElementById('story-desc').value = s.description;
+                document.getElementById('story-form-title').textContent = 'Edit Story';
+                document.getElementById('btn-story-submit').textContent = '💾 Update Story';
+                this.previewCover(s.coverUrl || '');
+                this.updateCharCount('story-desc', 'story-desc-count', 600);
+                this.switchView('add-story');
+            }
+
+            clearStoryForm() {
+                document.getElementById('story-mutation-form').reset();
+                document.getElementById('edit-story-id').value = '';
+                document.getElementById('story-form-title').textContent = 'Create New Story';
+                document.getElementById('btn-story-submit').textContent = '💾 Save Story';
+                document.getElementById('cover-preview').style.display = 'none';
+                document.getElementById('story-desc-count').textContent = '0 / 600';
+            }
+
+            confirmDeleteStory(id) {
+                const s = this.stories.find(x => x.id === id);
+                if (!s) return;
+                this._pendingDelete = { type: 'story', id };
+                document.getElementById('modal-title').textContent = 'Delete Story';
+                document.getElementById('modal-body').textContent = `Delete "${s.title}" and all its ${s.chapters.length} chapter(s)? This cannot be undone.`;
+                document.getElementById('modal-confirm-btn').textContent = '🗑️ Delete';
+                document.getElementById('modal-confirm-btn').onclick = () => this.executeDelete();
+                document.getElementById('confirm-modal').classList.remove('hidden');
+            }
+
+            /* ─── CHAPTER WORKSPACE ─── */
+            openChapters(storyId) {
+                this.activeStoryId = storyId;
+                const s = this.stories.find(x => x.id === storyId);
+                document.getElementById('chapter-mgmt-title').textContent = s.title;
+                document.getElementById('chapter-mgmt-subtitle').textContent = `${s.chapters.length} chapters · manage content below`;
+                this.clearChapterForm();
+                this.renderChapters(s);
+                this.switchView('manage-chapters');
+            }
+
+            renderChapters(story) {
+                const tbody = document.getElementById('admin-chapters-list');
+                document.getElementById('ch-list-count').textContent = story.chapters.length ? `(${story.chapters.length})` : '';
+                if (!story.chapters.length) {
+                    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:28px; color:var(--text-muted); font-size:14px;">No chapters yet. Add your first chapter using the form.</td></tr>`;
+                    return;
+                }
+                tbody.innerHTML = '';
+                story.chapters.forEach((c, idx) => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td style="color:var(--text-muted); font-size:13px;">${String(idx+1).padStart(2,'0')}</td>
+                        <td class="devanagari-text" style="font-weight:500; font-size:15px;">${c.title}</td>
+                        <td><span class="badge badge-${c.status}">${c.status === 'free' ? '🆓 Free' : c.status === 'locked' ? '🔒 Locked' : '📅 Scheduled'}</span></td>
+                        <td style="font-size:13px; color:var(--text-muted);">${c.releaseDate || '—'}</td>
+                        <td>
+                            <div class="action-group">
+                                <button class="btn-icon btn-icon-edit" onclick="app.editChapter('${c.id}')" title="Edit">✏️</button>
+                                <button class="btn-icon btn-icon-delete" onclick="app.confirmDeleteChapter('${c.id}')" title="Delete">🗑️</button>
+                            </div>
+                        </td>`;
+                    tbody.appendChild(tr);
+                });
+            }
+
+            toggleDateField(val) {
+                const d = document.getElementById('chapter-release-date');
+                const hint = document.getElementById('date-hint');
+                d.disabled = val !== 'scheduled';
+                hint.style.display = val === 'scheduled' ? '' : 'none';
+                if (d.disabled) { d.required = false; d.value = ''; }
+                else { d.required = true; }
+            }
+
+            saveChapter(e) {
+                e.preventDefault();
+                const s = this.stories.find(x => x.id === this.activeStoryId);
+                if (!s) return;
+                const chId = document.getElementById('edit-chapter-id').value;
+                const title = document.getElementById('chapter-title').value.trim();
+                const status = document.getElementById('chapter-status').value;
+                const releaseDate = document.getElementById('chapter-release-date').value;
+                const content = document.getElementById('chapter-content').value.trim();
+
+                if (!title || !content) { this.toast('Title and content are required.', 'error'); return; }
+                if (status === 'scheduled' && !releaseDate) { this.toast('Please set a release date for scheduled chapters.', 'error'); return; }
+
+                if (!chId) {
+                    s.chapters.push({ id: 'ch-' + Date.now(), title, status, releaseDate, content });
+                    this.toast('Chapter added! ✓', 'success');
+                } else {
+                    const c = s.chapters.find(x => x.id === chId);
+                    if (c) Object.assign(c, { title, status, releaseDate, content });
+                    this.toast('Chapter updated! ✓', 'success');
+                }
+                this.save(); this.clearChapterForm(); this.renderChapters(s);
+            }
+
+            editChapter(chId) {
+                const s = this.stories.find(x => x.id === this.activeStoryId);
+                const c = s?.chapters.find(x => x.id === chId);
+                if (!c) return;
+                document.getElementById('edit-chapter-id').value = c.id;
+                document.getElementById('chapter-title').value = c.title;
+                document.getElementById('chapter-status').value = c.status;
+                this.toggleDateField(c.status);
+                document.getElementById('chapter-release-date').value = c.releaseDate || '';
+                document.getElementById('chapter-content').value = c.content;
+                document.getElementById('chapter-form-title').textContent = 'Edit Chapter';
+                document.getElementById('btn-chapter-submit').textContent = '💾 Update Chapter';
+                this.updateCharCount('chapter-content', 'ch-content-count', 99999);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            confirmDeleteChapter(chId) {
+                const s = this.stories.find(x => x.id === this.activeStoryId);
+                const c = s?.chapters.find(x => x.id === chId);
+                if (!c) return;
+                this._pendingDelete = { type: 'chapter', id: chId };
+                document.getElementById('modal-title').textContent = 'Delete Chapter';
+                document.getElementById('modal-body').textContent = `Delete "${c.title}"? This action cannot be undone.`;
+                document.getElementById('modal-confirm-btn').textContent = '🗑️ Delete Chapter';
+                document.getElementById('modal-confirm-btn').onclick = () => this.executeDelete();
+                document.getElementById('confirm-modal').classList.remove('hidden');
+            }
+
+            executeDelete() {
+                if (!this._pendingDelete) return;
+                const { type, id } = this._pendingDelete;
+                if (type === 'story') {
+                    this.stories = this.stories.filter(x => x.id !== id);
+                    this.save(); this.renderStories();
+                    this.toast('Story deleted.', 'success');
+                } else if (type === 'chapter') {
+                    const s = this.stories.find(x => x.id === this.activeStoryId);
+                    if (s) { s.chapters = s.chapters.filter(x => x.id !== id); this.save(); this.renderChapters(s); }
+                    this.toast('Chapter deleted.', 'success');
+                }
+                this.closeModal();
+                this._pendingDelete = null;
+            }
+
+            closeModal() {
+                document.getElementById('confirm-modal').classList.add('hidden');
+                this._pendingDelete = null;
+            }
+
+            clearChapterForm() {
+                document.getElementById('chapter-mutation-form').reset();
+                document.getElementById('edit-chapter-id').value = '';
+                document.getElementById('chapter-release-date').disabled = true;
+                document.getElementById('chapter-form-title').textContent = 'Add New Chapter';
+                document.getElementById('btn-chapter-submit').textContent = '💾 Save Chapter';
+                document.getElementById('ch-content-count').textContent = '0 chars';
+                document.getElementById('date-hint').style.display = 'none';
+            }
+
+            /* ─── UTILS ─── */
+            previewCover(url) {
+                const img = document.getElementById('cover-preview');
+                if (url && (url.startsWith('http://') || url.startsWith('https://'))) {
+                    img.src = url; img.style.display = 'block';
+                    img.onerror = () => { img.style.display = 'none'; };
+                } else { img.style.display = 'none'; }
+            }
+
+            updateCharCount(fieldId, countId, max) {
+                const val = document.getElementById(fieldId).value.length;
+                const el = document.getElementById(countId);
+                if (max < 99999) {
+                    el.textContent = `${val} / ${max}`;
+                    el.className = 'char-count' + (val > max * 0.9 ? ' warn' : '') + (val > max ? ' over' : '');
+                } else {
+                    el.textContent = `${val} chars`;
+                }
+            }
+
+            toast(msg, type = '') {
+                const t = document.getElementById('toast');
+                t.textContent = msg;
+                t.className = 'show' + (type ? ` toast-${type}` : '');
+                setTimeout(() => t.className = '', 3000);
+            }
+        }
+
+        const app = new AuthorAdminApp();
+        window.addEventListener('DOMContentLoaded', () => app.init());
+        document.getElementById('confirm-modal').addEventListener('click', function(e) {
+            if (e.target === this) app.closeModal();
+        });
+    </script>
+</body>
+</html>
